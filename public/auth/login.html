@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; }
+    .box { width: 300px; margin: 60px auto; padding: 20px; background: white; border-radius: 8px; }
+    input { width: 100%; padding: 8px; margin: 6px 0 12px; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #2e7d32; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    #error-banner { display: none; background: #ffcdd2; padding: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div id="error-banner"></div>
+
+  <div class="box" id="login-box">
+    <h2>Login</h2>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input type="text" id="username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password">
+
+      <button type="submit">Login</button>
+    </form>
+    <p id="message"></p>
+    <p>No account? <a href="register.html">Register</a></p>
+  </div>
+
+  
+  <div class="box" id="user-box" style="display: none;">
+    <h2 id="welcome"></h2>
+    <button id="logout-btn">Logout</button>
+  </div>
+
+  <script src="../app.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
