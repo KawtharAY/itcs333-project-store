@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-/**
- * ITCS333 Project — M4 Orders / Checkout
+/*
+  ITCS333 Project — M4 Orders / Checkout
  */
 
 $rest = $GLOBALS['__route']['rest'] ?? '';
 $method = http_method();
 $pdo = db();
 
-/**
- * Check whether the user is authenticated.
- */
+/*
+  Check whether the user is authenticated.
+*/
 function m4_require_user(): int
 {
     if (empty($_SESSION['user_id'])) {
@@ -21,16 +21,16 @@ function m4_require_user(): int
     return (int) $_SESSION['user_id'];
 }
 
-/**
- * Get the current date and time.
+/*
+  Get the current date and time.
  */
 function m4_now(): string
 {
     return gmdate('Y-m-d\TH:i:s\Z');
 }
 
-/**
- * Retrieve an order together with its items.
+/*
+  Retrieve an order together with its items.
  */
 function m4_order_with_items(PDO $pdo, array $order): array
 {
@@ -58,9 +58,9 @@ function m4_order_with_items(PDO $pdo, array $order): array
     ];
 }
 
-/**
- * Handle orders API endpoints.
- */
+/*
+  Handle orders API endpoints.
+*/
 switch (true) {
 
     // POST /api/orders — Checkout
