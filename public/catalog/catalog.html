@@ -7,13 +7,12 @@
   <style>
     body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; }
     header { padding: 16px 24px; background: white; border-bottom: 2px solid #1a4f8a; }
-    header h1 { margin: 0 0 8px; }
-    header a { color: #1a4f8a; text-decoration: none; }
+    header h1 { margin: 0; }
     main { padding: 24px; }
     #error-banner { display: none; background: #ffcdd2; padding: 10px; text-align: center;
       border-radius: 4px; margin-bottom: 12px; }
 
-
+    
     .toolbar { display: flex; gap: 10px; margin-bottom: 16px; }
     .toolbar input { flex: 1; padding: 8px; box-sizing: border-box; }
     .toolbar select { padding: 8px; }
@@ -22,18 +21,32 @@
     .card h3 { margin: 0 0 8px; }
     .card p { margin: 4px 0; }
 
-    
+
     #details-view { display: none; }
     .box { max-width: 340px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; }
 
     .btn { margin-top: 8px; padding: 8px 14px; background: #2e7d32; color: white; border: none;
       border-radius: 5px; cursor: pointer; font-size: 14px; }
+
+    
+    .main-nav { display: flex; flex-wrap: wrap; gap: 6px; background: #1a4f8a; padding: 8px 12px;
+      border-radius: 6px; margin-bottom: 20px; }
+    .main-nav a { color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 5px; font-size: 14px; }
+    .main-nav a:hover { background: #143d6b; }
+    .main-nav a.active { background: #fff; color: #1a4f8a; font-weight: bold; }
+    .main-nav { margin: 16px 24px 0; }
   </style>
 </head>
 <body>
+  <nav class="main-nav">
+    <a href="/index.html">Home</a>
+    <a href="/catalog/catalog.html" class="active">Catalog</a>
+    <a href="/m3_cart/index.html">Cart</a>
+    <a href="/m4_orders/index.html">Orders</a>
+  </nav>
+
   <header>
     <h1>Product Catalog</h1>
-    <a href="/index.html">Home</a>
   </header>
 
   <main>
@@ -50,6 +63,7 @@
       <div id="list" class="products">Loading products...</div>
     </div>
 
+
     <div id="details-view">
       <div class="box">
         <h2>Product Details</h2>
@@ -59,8 +73,8 @@
     </div>
   </main>
 
-  
+
   <script src="/app.js"></script>
-  <script src="/catalog/catalog.js"></script>
+  <script src="/m2_catalog/catalog.js"></script>
 </body>
 </html>
