@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orders</title>
+
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background-color: #eeeeee; }
+        button { padding: 8px 12px; cursor: pointer; }
+        .error-banner { background-color: #fdecea; color: #b71c1c; padding: 10px; display: none; }
+    </style>
+</head>
+
+<body>
+
+    <h1>Orders</h1>
+
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <p id="message" role="status"></p>
+
+    <h2>Checkout</h2>
+    <table>
+        <thead>
+            <tr><th>Product ID</th><th>Quantity</th><th>Unit Price</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody id="checkoutItems"></tbody>
+    </table>
+    <h3>Total: $<span id="checkoutTotal">0.00</span></h3>
+    <button type="button" id="checkoutButton">Place Order</button>
+
+    <h2>Order History</h2>
+    <table>
+        <thead>
+            <tr><th>Order ID</th><th>Date</th><th>Total</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="orderList"></tbody>
+    </table>
+
+    <section id="orderDetails" hidden>
+        <h2>Order #<span id="detailId"></span></h2>
+        <p>Date: <span id="detailDate"></span></p>
+        <table>
+            <thead>
+                <tr><th>Product ID</th><th>Quantity</th><th>Unit Price</th><th>Subtotal</th></tr>
+            </thead>
+            <tbody id="detailItems"></tbody>
+        </table>
+        <h3>Total: $<span id="detailTotal"></span></h3>
+    </section>
+
+    <script src="../app.js"></script>
+    <script src="orders.js"></script>
+
+</body>
+</html>
