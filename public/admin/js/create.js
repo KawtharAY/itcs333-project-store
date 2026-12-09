@@ -1,11 +1,13 @@
 // js/create.js - Add a new product using async/await
 
-// Fill the category list
-loadCategories();
+document.addEventListener("DOMContentLoaded", function () {
+  // Fill the category list
+  loadCategories();
 
-// Attach the named function to the event listener
-const form = document.getElementById("createForm");
-form.addEventListener("submit", createNewProduct);
+  // Attach the named function to the event listener
+  const form = document.getElementById("createForm");
+  form.addEventListener("submit", createNewProduct);
+});
 
 /**
  * Handles the form submission to create a new product via the API.
@@ -14,24 +16,37 @@ async function createNewProduct(e) {
   e.preventDefault(); // Prevent page reload
 
   // Collect form data
-  const data = {
-    category_id: parseInt(document.getElementById("category").value),
-    name: document.getElementById("name").value.trim(),
-    price: parseFloat(document.getElementById("price").value),
-    stock: parseInt(document.getElementById("stock").value),
-  };
+  let categoryVal = document.getElementById("category").value;
+  let nameVal = document.getElementById("name").value.trim();
+  let priceVal = document.getElementById("price").value.trim();
+  let stockVal = document.getElementById("stock").value.trim();
 
-  // Basic validation
+  let categoryId = parseInt(categoryVal);
+  let price = parseFloat(priceVal);
+  let stock = parseInt(stockVal);
+
+  // Form validation based on notes (empty string, isNaN, isFinite)
   if (
-    !data.name ||
-    isNaN(data.price) ||
-    isNaN(data.stock) ||
-    data.price < 0 ||
-    data.stock < 0
+    nameVal === "" ||
+    isNaN(categoryId) ||
+    !isFinite(categoryId) ||
+    isNaN(price) ||
+    !isFinite(price) ||
+    isNaN(stock) ||
+    !isFinite(stock) ||
+    price < 0 ||
+    stock < 0
   ) {
     alert("Please fill all fields correctly.");
     return;
   }
+
+  let data = {
+    category_id: categoryId,
+    name: nameVal,
+    price: price,
+    stock: stock,
+  };
 
   try {
     // Send POST request to create the product

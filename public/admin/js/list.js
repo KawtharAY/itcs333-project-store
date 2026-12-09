@@ -1,7 +1,9 @@
 // js/list.js - Show all products in a table with Edit / Delete links
 
-// Initial load
-fetchAndDisplayProducts();
+document.addEventListener("DOMContentLoaded", function () {
+  // Initial load
+  fetchAndDisplayProducts();
+});
 
 /**
  * Fetches products from the catalog API and shows them in a table.
@@ -32,16 +34,19 @@ async function fetchAndDisplayProducts() {
                     </tr>`;
 
       result.data.forEach((product) => {
+        let price = parseFloat(product.price);
         html += `
                     <tr>
                         <td>${product.id}</td>
                         <td>${escapeHtml(product.name)}</td>
                         <td>${product.category_id}</td>
-                        <td>${parseFloat(product.price).toFixed(2)} BD</td>
+                        <td>${price} BD</td>
                         <td>${product.stock}</td>
                         <td>
-                            <a href="update.html?id=${product.id}">Edit</a> |
-                            <a href="delete.html?id=${product.id}">Delete</a>
+                            <div class="action-group">
+                                <a class="link-action" href="update.html?id=${product.id}">Edit</a>
+                                <a class="link-action link-danger" href="delete.html?id=${product.id}">Delete</a>
+                            </div>
                         </td>
                     </tr>`;
       });

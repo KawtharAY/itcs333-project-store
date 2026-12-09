@@ -1,145 +1,171 @@
-'use strict';
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+  loadCart();
+
+  const cartForm = document.getElementById("cartForm");
+  if (cartForm) {
+    cartForm.addEventListener("submit", addToCart);
+  }
+});
 
 async function loadCart() {
+  hideBanner();
 
-    hideBanner();
-
-    const res = await apiFetch('/api/cart');
-
+  try {
+    const res = await apiFetch("/api/cart");
     if (!res) return;
 
-    if (!res.ok) {
-        showBanner('Unable to load cart.');
-        return;
+    if (res.status !== 200) {
+      showBanner("Unable to load cart.");
+      return;
     }
 
     const body = await res.json();
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
 
-    const cartItems = document.getElementById('cartItems');
+    body.data.forEach(function (item) {
+      const row = document.createElement("tr");
+      let unitPrice = parseFloat(item.unit_price);
+      let subtotal = parseFloat(item.subtotal);
 
-    cartItems.innerHTML = '';
+      row.innerHTML = `
+                <td>${item.product_id}</td>
+                <td>${item.qty}</td>
+                <td>${unitPrice}</td>
+                <td>${subtotal}</td>
+                <td>
+                    <button onclick="updateCart(${item.id}, ${item.qty})">
+                        Update
+                    </button>
+                    <button onclick="removeCart(${item.id})">
+                        Remove
+                    </button>
+                </td>
+            `;
 
-    body.data.forEach(function(item) {
-
-        const row = document.createElement('tr');
-
-        row.innerHTML = `
-            <td>${item.product_id}</td>
-            <td>${item.qty}</td>
-            <td>${Number(item.unit_price).toFixed(2)}</td>
-            <td>${Number(item.subtotal).toFixed(2)}</td>
-            <td>
-            <button onclick="updateCart(${item.id}, ${item.qty})">
-    Update
-</button>
-<button onclick="removeCart(${item.id})">
-    Remove
-</button>            </td>
-        `;
-
-        cartItems.appendChild(row);
+      cartItems.appendChild(row);
     });
 
-    document.getElementById('total').textContent =
-        Number(body.total).toFixed(2);
+    let total = parseFloat(body.total);
+    document.getElementById("total").textContent = total;
+  } catch (error) {
+    console.log("Error loading cart:", error);
+    showBanner("Unable to load cart.");
+  }
 }
 
-document.addEventListener('DOMContentLoaded', loadCart);
 async function addToCart(event) {
+  event.preventDefault();
+  hideBanner();
 
-    event.preventDefault();
+  let productIdVal = document.getElementById("productId").value.trim();
+  let quantityVal = document.getElementById("quantity").value.trim();
 
-    hideBanner();
+  let productId = parseInt(productIdVal);
+  let quantity = parseInt(quantityVal);
 
-    const productId = Number(
-        document.getElementById('productId').value
-    );
+  if (
+    isNaN(productId) ||
+    !isFinite(productId) ||
+    isNaN(quantity) ||
+    !isFinite(quantity) ||
+    quantity < 1
+  ) {
+    showBanner("Unable to add product.");
+    return;
+  }
 
-    const quantity = Number(
-        document.getElementById('quantity').value
-    );
-
-    const res = await apiFetch('/api/cart', {
-        method: 'POST',
-
-        headers: {
-            'Content-Type': 'application/json'
-        },
-
-        body: JSON.stringify({
-            product_id: productId,
-            qty: quantity
-        })
+  try {
+    const res = await apiFetch("/api/cart", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        product_id: productId,
+        qty: quantity,
+      }),
     });
 
     if (!res) return;
 
-    if (!res.ok) {
-        showBanner('Unable to add product.');
-        return;
+    if (res.status !== 200 && res.status !== 201) {
+      showBanner("Unable to add product.");
+      return;
     }
 
-    document.getElementById('cartForm').reset();
-
+    document.getElementById("cartForm").reset();
     loadCart();
+  } catch (error) {
+    console.log("Error adding to cart:", error);
+    showBanner("Unable to add product.");
+  }
 }
 
-document.getElementById('cartForm')
-    .addEventListener('submit', addToCart);
-    async function updateCart(id, oldQty) {
+async function updateCart(id, oldQty) {
+  let value = prompt("Enter new quantity:", oldQty);
 
-    const value = prompt("Enter new quantity:", oldQty);
+  if (value === null) return;
 
-    if (value === null) return;
+  let quantity = parseInt(value.trim());
 
-    const quantity = Number(value);
+  if (isNaN(quantity) || !isFinite(quantity) || quantity < 1) {
+    showBanner("Quantity must be at least 1.");
+    return;
+  }
 
-    if (!Number.isInteger(quantity) || quantity < 1) {
-        showBanner('Quantity must be at least 1.');
-        return;
-    }
+  hideBanner();
 
-    hideBanner();
-
-    const res = await apiFetch('/api/cart/' + id, {
-        method: 'PATCH',
-
-        headers: {
-            'Content-Type': 'application/json'
-        },
-
-        body: JSON.stringify({
-            qty: quantity
-        })
+  try {
+    const res = await apiFetch("/api/cart/" + id, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        qty: quantity,
+      }),
     });
 
     if (!res) return;
 
-    if (!res.ok) {
-        showBanner('Unable to update quantity.');
-        return;
+    if (res.status !== 200) {
+      showBanner("Unable to update quantity.");
+      return;
     }
 
     loadCart();
+  } catch (error) {
+    console.log("Error updating cart:", error);
+    showBanner("Unable to update quantity.");
+  }
 }
+
 async function removeCart(id) {
+  let ok = confirm("Remove this product?");
+  if (!ok) {
+    return;
+  }
 
-    if (!confirm("Remove this product?")) {
-        return;
-    }
+  hideBanner();
 
-    hideBanner();
-
-    const res = await apiFetch('/api/cart/' + id, {
-        method: 'DELETE'
+  try {
+    const res = await apiFetch("/api/cart/" + id, {
+      method: "DELETE",
     });
 
     if (!res) return;
 
-    if (!res.ok) {
-        showBanner('Unable to remove product.');
-        return;
+    if (res.status !== 200) {
+      showBanner("Unable to remove product.");
+      return;
     }
 
     loadCart();
+  } catch (error) {
+    console.log("Error removing from cart:", error);
+    showBanner("Unable to remove product.");
+  }
 }

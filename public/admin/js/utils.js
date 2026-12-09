@@ -3,8 +3,10 @@
 const ADMIN_API = "/api/admin";
 const CATALOG_API = "/api/catalog";
 
-// Run the admin check on every admin page
-checkAdmin();
+document.addEventListener("DOMContentLoaded", function () {
+  // Run the admin check on every admin page
+  checkAdmin();
+});
 
 /**
  * Checks that the logged-in user is an admin.

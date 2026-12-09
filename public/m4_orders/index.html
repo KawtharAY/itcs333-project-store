@@ -1,70 +1,231 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Orders</title>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orders - Campus Marketplace</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 24px; color: #222; }
-        h1 { border-bottom: 2px solid #1a4f8a; padding-bottom: 10px; }
-        h2 { color: #1a4f8a; margin-top: 32px; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
-        th { background-color: #eef3f9; }
-        tbody tr:hover { background-color: #f7f9fc; }
-        button, .button {
-            display: inline-block; padding: 9px 16px; border: 0; border-radius: 6px;
-            background-color: #1a4f8a; color: #fff; font-size: 14px;
-            text-decoration: none; cursor: pointer;
-        }
-        button:hover, .button:hover { background-color: #143d6b; }
-        button:disabled { opacity: 0.6; cursor: default; }
-        .error-banner { background-color: #fdecea; color: #b71c1c; padding: 10px; border-radius: 6px; display: none; }
-        #message { color: #1b7f3b; font-weight: bold; }
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+      }
+      header {
+        padding: 16px 24px;
+        background: white;
+        border-bottom: 2px solid #1a4f8a;
+      }
+      header h1 {
+        margin: 0;
+      }
+      main {
+        padding: 24px;
+      }
+      #error-banner {
+        display: none;
+        background: #ffcdd2;
+        color: #b71c1c;
+        padding: 10px;
+        text-align: center;
+        border-radius: 4px;
+        margin-bottom: 12px;
+      }
+      #message {
+        margin: 10px 0;
+        font-weight: bold;
+        color: #1a4f8a;
+      }
+
+      .main-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        background: #1a4f8a;
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin: 16px 24px 0;
+      }
+      .main-nav a {
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+      .main-nav a:hover {
+        background: #143d6b;
+      }
+      .main-nav a.active {
+        background: #fff;
+        color: #1a4f8a;
+        font-weight: bold;
+      }
+
+      h2,
+      h3 {
+        color: #1a4f8a;
+      }
+
+      .box-section {
+        background: white;
+        padding: 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .details-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .details-header h2 {
+        margin: 0;
+      }
+
+      .checkout-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      button,
+      .btn-link {
+        display: inline-block;
+        padding: 8px 14px;
+        background: #1a4f8a;
+        color: white;
+        text-decoration: none;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      button:hover,
+      .btn-link:hover {
+        background: #143d6b;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-danger {
+        background: #b71c1c;
+      }
+      .btn-danger:hover {
+        background: #8e1313;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+      }
+      th {
+        background: #1a4f8a;
+        color: white;
+      }
+      tr:nth-child(even) {
+        background: #f2f2f2;
+      }
     </style>
-</head>
+  </head>
+  <body>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/catalog/catalog.html">Catalog</a>
+      <a href="/m3_cart/index.html">Cart</a>
+      <a href="/m4_orders/index.html" class="active">Orders</a>
+    </nav>
 
-<body>
+    <header>
+      <h1>Orders</h1>
+    </header>
 
-    <h1>Orders</h1>
-    <p><a class="button" href="../m3_cart/index.html">+ Start a new order</a></p>
+    <main>
+      <div id="error-banner" role="alert"></div>
+      <div id="message"></div>
 
-    <div id="error-banner" class="error-banner" role="alert"></div>
-    <p id="message" role="status"></p>
-
-    <h2>Checkout</h2>
-    <table>
-        <thead>
-            <tr><th>Product ID</th><th>Quantity</th><th>Unit Price</th><th>Subtotal</th></tr>
-        </thead>
-        <tbody id="checkoutItems"></tbody>
-    </table>
-    <h3>Total: $<span id="checkoutTotal">0.00</span></h3>
-    <button type="button" id="checkoutButton">Place Order</button>
-
-    <h2>Order History</h2>
-    <table>
-        <thead>
-            <tr><th>Order ID</th><th>Date</th><th>Total</th><th>Actions</th></tr>
-        </thead>
-        <tbody id="orderList"></tbody>
-    </table>
-
-    <section id="orderDetails" hidden>
-        <h2>Order #<span id="detailId"></span></h2>
-        <p>Date: <span id="detailDate"></span></p>
+      <section class="box-section">
+        <h2>Cart Summary</h2>
         <table>
-            <thead>
-                <tr><th>Product ID</th><th>Quantity</th><th>Unit Price</th><th>Subtotal</th></tr>
-            </thead>
-            <tbody id="detailItems"></tbody>
+          <thead>
+            <tr>
+              <th>Product ID</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="checkoutItems"></tbody>
         </table>
-        <h3>Total: $<span id="detailTotal"></span></h3>
-    </section>
+        <h3>Total: $<span id="checkoutTotal">0.00</span></h3>
+        <div class="checkout-actions">
+          <button id="checkoutButton" type="button">Place Order</button>
+          <a href="../m3_cart/index.html" class="btn-link btn-danger"
+            >+ Start a new order</a
+          >
+        </div>
+      </section>
+
+      <section class="box-section">
+        <h2>Order History</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="orderList"></tbody>
+        </table>
+      </section>
+
+      <section id="orderDetails" class="box-section" hidden>
+        <div class="details-header">
+          <h2>Order Details</h2>
+          <button id="hideOrderDetails" type="button" class="btn-danger">
+            Hide
+          </button>
+        </div>
+        <p><strong>Order ID:</strong> <span id="detailId"></span></p>
+        <p><strong>Date:</strong> <span id="detailDate"></span></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Product ID</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="detailItems"></tbody>
+        </table>
+        <h3>Total: $<span id="detailTotal">0.00</span></h3>
+      </section>
+    </main>
 
     <script src="../app.js"></script>
     <script src="orders.js"></script>
-
-</body>
+    <script>
+      document
+        .getElementById("hideOrderDetails")
+        .addEventListener("click", () => {
+          document.getElementById("orderDetails").hidden = true;
+        });
+    </script>
+  </body>
 </html>

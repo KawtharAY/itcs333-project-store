@@ -8,6 +8,13 @@
     <script defer src="js/delete.js"></script>
   </head>
   <body>
+    <nav class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="list.html">Admin</a>
+      <a href="create.html">Add New Product</a>
+      <a href="report.html">Sales Report</a>
+    </nav>
+
     <div>
       <h1>Delete Product?</h1>
       <p>
@@ -16,8 +23,12 @@
       </p>
 
       <!-- Confirm button triggers deletion -->
-      <button id="confirmDelete">Yes, Delete</button>
-      <a href="list.html">Cancel</a>
+      <div class="form-actions">
+        <button id="confirmDelete" class="btn-action btn-danger">
+          Yes, Delete
+        </button>
+        <a href="list.html" class="link-action">Cancel</a>
+      </div>
     </div>
   </body>
 </html>
