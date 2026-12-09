@@ -115,7 +115,7 @@ async function showDetails(id) {
 
     if (response.status === 200) {
       const raw = await response.json();
-      const item = raw.data;
+      const item = raw.data ?? raw.product ?? raw;
       let price = parseFloat(item.price);
       itemDetails.innerHTML = `
             <h3>${escapeHtml(item.name)}</h3>
