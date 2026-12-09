@@ -1,24 +1,26 @@
 // js/delete.js - Confirm and delete a product using async/await
 
-// Get product ID from URL (?id=5)
 const urlParams = new URLSearchParams(window.location.search);
 const id = urlParams.get("id");
 
-// If no ID, redirect
 if (!id) {
   alert("No product specified to delete");
   window.location.href = "list.html";
 }
 
-// Attach click event to delete button
-const deleteBtn = document.getElementById("confirmDelete");
-deleteBtn.addEventListener("click", removeProduct);
+document.addEventListener("DOMContentLoaded", function () {
+  const deleteBtn = document.getElementById("confirmDelete");
+  deleteBtn.addEventListener("click", removeProduct);
+});
 
 /**
  * Handles the confirmation and the delete request to the API.
  */
 async function removeProduct() {
-  if (!confirm("Really delete this product?")) return;
+  let ok = confirm("Really delete this product?");
+  if (!ok) {
+    return;
+  }
 
   try {
     let response = await fetch(ADMIN_API + "/products/" + id, {

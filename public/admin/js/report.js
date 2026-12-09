@@ -1,7 +1,9 @@
 // js/report.js - Show the sales report
 
-// Initial load
-fetchAndDisplayReport();
+document.addEventListener("DOMContentLoaded", function () {
+  // Initial load
+  fetchAndDisplayReport();
+});
 
 /**
  * Fetches the sales report and shows it in a table with the total revenue.
@@ -15,8 +17,9 @@ async function fetchAndDisplayReport() {
     if (response.status === 200) {
       let result = await response.json();
 
+      let totalRevenue = parseFloat(result.revenue);
       document.getElementById("revenue").textContent =
-        "Total revenue: " + parseFloat(result.revenue).toFixed(2) + " BD";
+        "Total revenue: " + totalRevenue + " BD";
 
       if (result.data.length === 0) {
         container.innerHTML = "<p>No orders yet.</p>";
@@ -33,11 +36,12 @@ async function fetchAndDisplayReport() {
                     </tr>`;
 
       result.data.forEach((order) => {
+        let orderTotal = parseFloat(order.total);
         html += `
                     <tr>
                         <td>${order.order_id}</td>
                         <td>${order.user_id}</td>
-                        <td>${parseFloat(order.total).toFixed(2)} BD</td>
+                        <td>${orderTotal} BD</td>
                         <td>${escapeHtml(order.created_at)}</td>
                     </tr>`;
       });

@@ -1,105 +1,135 @@
-'use strict';
-const API_BASE = '/api/catalog';
+"use strict";
 
-const listView = document.getElementById('list-view');
-const detailsView = document.getElementById('details-view');
-const productList = document.getElementById('list');
-const itemDetails = document.getElementById('item-details');
-const searchInput = document.getElementById('search');
-const categorySelect = document.getElementById('category');
-const backBtn = document.getElementById('back-btn');
+const API_BASE = "/api/catalog";
 
-searchInput.addEventListener('keyup', fetchAndDisplayProducts);
-categorySelect.addEventListener('change', fetchAndDisplayProducts);
-backBtn.addEventListener('click', showList);
+let listView;
+let detailsView;
+let productList;
+let itemDetails;
+let searchInput;
+let categorySelect;
+let backBtn;
 
+document.addEventListener("DOMContentLoaded", function () {
+  listView = document.getElementById("list-view");
+  detailsView = document.getElementById("details-view");
+  productList = document.getElementById("list");
+  itemDetails = document.getElementById("item-details");
+  searchInput = document.getElementById("search");
+  categorySelect = document.getElementById("category");
+  backBtn = document.getElementById("back-btn");
 
-fetchCategories();
-fetchAndDisplayProducts();
+  searchInput.addEventListener("change", fetchAndDisplayProducts);
+  categorySelect.addEventListener("change", fetchAndDisplayProducts);
+  backBtn.addEventListener("click", showList);
 
+  fetchCategories();
+  fetchAndDisplayProducts();
+});
 
 async function fetchCategories() {
-    let response = await apiFetch(API_BASE + '/categories');
-    if (!response) return;                    
-    if (response.status !== 200) return;      
+  try {
+    let response = await apiFetch(API_BASE + "/categories");
+    if (!response) return;
+    if (response.status !== 200) return;
 
     let result = await response.json();
-    result.data.forEach(cat => {
-        const option = document.createElement('option');
-        option.value = cat.id;
-        option.textContent = cat.name;
-        categorySelect.appendChild(option);
+    let categories = result.data;
+
+    categorySelect.innerHTML = '<option value="">All categories</option>';
+    categories.forEach((cat) => {
+      const option = document.createElement("option");
+      option.value = cat.id;
+      option.textContent = cat.name;
+      categorySelect.appendChild(option);
     });
+  } catch (error) {
+    console.log("Error fetching categories:", error);
+  }
 }
 
-
 async function fetchAndDisplayProducts() {
-    let url = API_BASE + '/products?q=' + encodeURIComponent(searchInput.value.trim());
-    if (categorySelect.value !== '') {
-        url += '&category_id=' + categorySelect.value;
+  try {
+    let searchText = searchInput.value.trim();
+    let selectedCategory = categorySelect.value.trim();
+    let url = API_BASE + "/products?q=" + searchText;
+
+    if (selectedCategory !== "") {
+      url += "&category_id=" + selectedCategory;
     }
 
     let response = await apiFetch(url);
-    if (!response) {                          
-        productList.innerHTML = '<p>Catalog is not available right now.</p>';
-        return;
+    if (!response) {
+      productList.innerHTML = "<p>Catalog is not available right now.</p>";
+      return;
     }
-    if (response.status !== 200) {            
-        productList.innerHTML = '<p>Error loading products.</p>';
-        return;
+    if (response.status !== 200) {
+      productList.innerHTML = "<p>Error loading products.</p>";
+      return;
     }
 
     let result = await response.json();
-    productList.innerHTML = '';
+    let items = result.data;
+    productList.innerHTML = "";
 
-    if (!result.data || result.data.length === 0) {
-        productList.innerHTML = '<p>No products found.</p>';
-        return;
+    if (items.length === 0) {
+      productList.innerHTML = "<p>No products found.</p>";
+      return;
     }
 
-    result.data.forEach(item => {
-        const block = document.createElement('div');
-        block.className = 'card';
-        block.innerHTML = `
+    items.forEach((item) => {
+      const block = document.createElement("div");
+      block.className = "card";
+      let price = parseFloat(item.price);
+      block.innerHTML = `
             <h3>${escapeHtml(item.name)}</h3>
-            <p>Price: <strong>$${Number(item.price).toFixed(2)}</strong></p>
+            <p>Price: <strong>$${price}</strong></p>
             <p>Stock: ${item.stock}</p>
-            <button class="btn" onclick="showDetails(${item.id})">View Details</button>
+            <button class="btn" type="button" onclick="showDetails(${item.id})">View Details</button>
         `;
-        productList.appendChild(block);
+      productList.appendChild(block);
     });
+  } catch (error) {
+    console.log("Error fetching products:", error);
+    productList.innerHTML = "<p>Catalog is not available right now.</p>";
+  }
 }
 
 /** Go back to the list view */
 function showList() {
-    detailsView.style.display = 'none';
-    listView.style.display = 'block';
+  detailsView.style.display = "none";
+  listView.style.display = "block";
 }
 
-
 async function showDetails(id) {
-    listView.style.display = 'none';
-    detailsView.style.display = 'block';
-    itemDetails.innerHTML = 'Loading...';
+  listView.style.display = "none";
+  detailsView.style.display = "block";
+  itemDetails.innerHTML = "Loading...";
 
-    let response = await apiFetch(API_BASE + '/products/' + encodeURIComponent(id));
-    if (!response) {                          
-        itemDetails.innerHTML = '<p>Catalog is not available right now.</p>';
-        return;
+  try {
+    let response = await apiFetch(API_BASE + "/products/" + id);
+    if (!response) {
+      itemDetails.innerHTML = "<p>Catalog is not available right now.</p>";
+      return;
     }
 
     if (response.status === 200) {
-       
-        const item = await response.json();
-        itemDetails.innerHTML = `
+      const raw = await response.json();
+      const item = raw.data;
+      let price = parseFloat(item.price);
+      itemDetails.innerHTML = `
             <h3>${escapeHtml(item.name)}</h3>
-            <p><strong>Price:</strong> $${Number(item.price).toFixed(2)}</p>
+            <p><strong>Price:</strong> $${price}</p>
             <p><strong>Stock:</strong> ${item.stock}</p>
             <p><em>ID: ${item.id} | Category ID: ${item.category_id}</em></p>
         `;
     } else if (response.status === 404) {
-        itemDetails.innerHTML = '<p>Product not found.</p>';
+      itemDetails.innerHTML = "<p>Product not found.</p>";
     } else {
-        itemDetails.innerHTML = '<p>Error loading product details.</p>';
+      itemDetails.innerHTML = "<p>Error loading product details.</p>";
     }
+  } catch (error) {
+    console.log("Error loading product details:", error);
+    itemDetails.innerHTML = "<p>Error loading product details.</p>";
+  }
 }

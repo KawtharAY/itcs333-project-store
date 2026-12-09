@@ -8,6 +8,13 @@
     <script defer src="js/create.js"></script>
   </head>
   <body>
+    <nav class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="list.html">Admin</a>
+      <a href="create.html" class="active">Add New Product</a>
+      <a href="report.html">Sales Report</a>
+    </nav>
+
     <div>
       <h1>Add New Product</h1>
 
@@ -27,8 +34,10 @@
         <div>
           <input type="number" id="stock" placeholder="Stock" required />
         </div>
-        <button type="submit">Save</button>
-        <a href="list.html">Back</a>
+        <div class="form-actions">
+          <button type="submit" class="btn-action">Save</button>
+          <a href="list.html" class="link-action link-danger">Back</a>
+        </div>
       </form>
     </div>
   </body>

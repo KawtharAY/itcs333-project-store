@@ -1,37 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register - Campus Marketplace</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #f4f4f4; }
-    .box { width: 300px; margin: 60px auto; padding: 20px; background: white; border-radius: 8px; }
-    input { width: 100%; padding: 8px; margin: 6px 0 12px; box-sizing: border-box; }
-    button { width: 100%; padding: 10px; background: #2e7d32; color: white; border: none; border-radius: 5px; cursor: pointer; }
-    #error-banner { display: none; background: #ffcdd2; padding: 10px; text-align: center; }
-  </style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Campus Marketplace</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        color: #222;
+      }
+      main {
+        padding: 24px;
+      }
+      #error-banner {
+        display: none;
+        background: #ffcdd2;
+        color: #b71c1c;
+        padding: 10px;
+        text-align: center;
+        border-radius: 4px;
+        margin-bottom: 12px;
+      }
+      .box {
+        max-width: 360px;
+        margin: 60px auto;
+        padding: 20px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+      h2 {
+        color: #1a4f8a;
+        margin-top: 0;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: bold;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+      input:focus {
+        outline: none;
+        border-color: #1a4f8a;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #1a4f8a;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      button:hover {
+        background: #143d6b;
+      }
+      #message {
+        margin: 12px 0 0;
+        font-weight: bold;
+      }
+      .switch-link {
+        margin: 14px 0 0;
+        font-size: 14px;
+      }
+      .switch-link a {
+        color: #b71c1c;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .switch-link a:hover {
+        color: #8e1313;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="error-banner" role="alert"></div>
 
-  <div id="error-banner"></div>
+      <div class="box">
+        <h2>Register</h2>
+        <form id="register-form">
+          <label for="username">Username</label>
+          <input type="text" id="username" />
 
-  <div class="box">
-    <h2>Register</h2>
-    <form id="register-form">
-      <label for="username">Username</label>
-      <input type="text" id="username">
+          <label for="password">Password</label>
+          <input type="password" id="password" />
 
-      <label for="password">Password</label>
-      <input type="password" id="password">
+          <button type="submit">Create account</button>
+        </form>
+        <p id="message"></p>
+        <p class="switch-link">
+          Have an account? <a href="login.html">Login</a>
+        </p>
+      </div>
+    </main>
 
-      <button type="submit">Create account</button>
-    </form>
-    <p id="message"></p>
-    <p>Have an account? <a href="login.html">Login</a></p>
-  </div>
-
-  <script src="../app.js"></script>
-  <script src="auth.js"></script>
-</body>
+    <script src="../app.js"></script>
+    <script src="auth.js"></script>
+  </body>
 </html>

@@ -5,6 +5,35 @@ body {
     margin: 20px;
 }
 
+/* Main top navigation bar matching catalog style */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background-color: #1a4f8a;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.main-nav a:hover {
+    background-color: #143d6b;
+}
+
+.main-nav a.active {
+    background-color: #fff;
+    color: #1a4f8a;
+    font-weight: bold;
+}
+
 h1 {
     color: #1a4f8a;
 }
@@ -40,4 +69,56 @@ th {
 
 tr:nth-child(even) {
     background-color: #f2f2f2;
+}
+
+/* Compact action buttons and links matching top nav blue style */
+.btn-action,
+.link-action {
+    display: inline-block;
+    background-color: #1a4f8a;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    margin-top: 0;
+}
+
+.btn-action:hover,
+.link-action:hover {
+    background-color: #143d6b;
+}
+
+.btn-danger,
+.link-danger {
+    background-color: #b71c1c;
+}
+
+.btn-danger:hover,
+.link-danger:hover {
+    background-color: #8e1313;
+}
+
+.link-safe {
+    background-color: #2e7d32;
+}
+
+.link-safe:hover {
+    background-color: #1b5e20;
+}
+
+.action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
 }

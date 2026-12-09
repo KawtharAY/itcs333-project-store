@@ -1,31 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Marketplace</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
-    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
-    main { padding: 24px; }
-    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
-      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Campus Marketplace</h1>
-    <nav id="nav"></nav>
-  </header>
-  <main>
-    <div id="error-banner" class="error-banner" role="alert"></div>
-    <section id="app">
-      <h2>Products</h2>
-      <div id="product-list" class="products"></div>
-    </section>
-  </main>
-  <script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus Marketplace</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+      }
+      header {
+        padding: 16px 24px;
+        border-bottom: 2px solid #1a4f8a;
+      }
+      main {
+        padding: 24px;
+      }
+      .error-banner {
+        background: #fdecea;
+        color: #b71c1c;
+        border: 1px solid #f5c6c0;
+        padding: 10px 14px;
+        border-radius: 4px;
+        margin: 12px 0;
+        display: none;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 12px;
+      }
+
+      .main-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        background-color: #1a4f8a;
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin-bottom: 14px;
+      }
+      .main-nav a {
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+      .main-nav a:hover {
+        background-color: #143d6b;
+      }
+      .main-nav a.active {
+        background-color: #fff;
+        color: #1a4f8a;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav id="nav" class="main-nav">
+        <a href="auth/login.html">Login</a>
+        <a href="catalog/catalog.html">Catalog</a>
+        <a href="m3_cart/index.html">Cart</a>
+        <a href="m4_orders/index.html">Orders</a>
+        <a href="admin/list.html">Admin</a>
+      </nav>
+      <h1>Campus Marketplace</h1>
+    </header>
+    <main>
+      <div id="error-banner" class="error-banner" role="alert"></div>
+      <section id="app">
+        <h2>Products</h2>
+        <div id="product-list" class="products"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
 </html>
